@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>یک قرار برای ما ❤️</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:Tahoma,Arial;background:linear-gradient(135deg,#ffd7e6,#fff7fa);color:#522b3a}
+main{max-width:520px;margin:auto;padding:28px 16px}.card{background:#ffffffea;border-radius:30px;padding:28px 22px;box-shadow:0 20px 70px #9c315530;text-align:center}
+.heart{font-size:65px;animation:p 1.2s infinite}@keyframes p{50%{transform:scale(1.12)}}h1{color:#d82e68}p{line-height:2}.choices{display:grid;gap:10px;margin:20px 0}
+button{border:0;border-radius:16px;padding:14px;font:inherit;background:#e63c73;color:white;cursor:pointer}button:disabled{opacity:.5}
+input,textarea{width:100%;padding:13px;margin:7px 0;border:1px solid #efb3c8;border-radius:14px;font:inherit}textarea{min-height:90px}
+.hidden{display:none}.box{background:#fff0f6;border-radius:18px;padding:15px;margin-top:15px;color:#b5235b;font-weight:bold}
+</style></head>
+<body><main><div class="card">
+<div class="heart">❤️</div><h1>یه قرار برای ما؟</h1>
+<p>این سؤال فقط یک بار ازت پرسیده می‌شه...<br>پس با دلت جواب بده 🥹</p>
+
+<div id="form">
+<h3>چقدر دلت می‌خواد منو ببینی؟</h3>
+<div class="choices">
+<button onclick="pick(this,'کم')">کم 🙈</button>
+<button onclick="pick(this,'یه کم بیشتر')">یه کم بیشتر 😊</button>
+<button onclick="pick(this,'خیلی زیاد')">خیلی زیاد 🥹❤️</button>
+<button onclick="pick(this,'به اندازه دلتنگی‌هامون')">به اندازه دلتنگی‌هامون 💘</button>
+</div>
+<div id="details" class="hidden">
+<h3>قرارمون رو انتخاب کن 🌙</h3>
+<input id="date" type="date"><input id="time" type="time">
+<textarea id="message" placeholder="یه حرف کوچیک برای من... ❤️"></textarea>
+<button onclick="send()">ثبت جواب برای همیشه ❤️</button>
+</div></div>
+<div id="done" class="hidden box">جوابت با موفقیت ثبت شد ❤️<br>حالا باید منتظر قرارمون بمونی...</div>
+<div id="error" class="hidden box"></div>
+</div></main>
+<script>
+const params=new URLSearchParams(location.search), invite=params.get("invite");
+let love="";
+async function init(){if(!invite){document.getElementById("error").classList.remove("hidden");document.getElementById("error").textContent="این صفحه باید با لینک دعوت باز شود.";return}
+const r=await fetch("/api/check?invite="+encodeURIComponent(invite)); const d=await r.json();
+if(d.answered) showDone();}
+function pick(btn,v){love=v;document.querySelectorAll(".choices button").forEach(x=>x.disabled=true);btn.disabled=false;document.getElementById("details").classList.remove("hidden")}
+async function send(){
+ const date=document.getElementById("date").value,time=document.getElementById("time").value,message=document.getElementById("message").value;
+ if(!date||!time){alert("تاریخ و ساعت قرار رو انتخاب کن ❤️");return}
+ const r=await fetch("/api/answer",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({invite,love,date,time,message})});
+ const d=await r.json(); if(!r.ok){document.getElementById("error").classList.remove("hidden");document.getElementById("error").textContent=d.error;return}
+ showDone();
+}
+function showDone(){document.getElementById("form").classList.add("hidden");document.getElementById("done").classList.remove("hidden")}
+init();
+</script></body></html>

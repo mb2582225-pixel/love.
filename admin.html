@@ -1,0 +1,8 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>پنل مخفی ❤️</title><style>
+body{font-family:Tahoma;background:#fff0f5;padding:25px;color:#4c2736}.box{max-width:800px;margin:auto;background:#fff;padding:25px;border-radius:25px;box-shadow:0 15px 50px #0001}input,button{padding:12px;border-radius:12px;border:1px solid #e7afc3;font:inherit}button{background:#d82e68;color:white;border:0;cursor:pointer}.answer{background:#fff1f6;padding:17px;border-radius:18px;margin:12px 0;line-height:2}
+</style><div class="box"><h1>🔐 جواب‌های عاشقانه</h1><p>کلید مدیریتت را وارد کن:</p><input id="key" type="password"><button onclick="load()">دیدن جواب‌ها</button><div id="out"></div></div>
+<script>
+async function load(){const key=document.getElementById("key").value;const r=await fetch("/api/admin?key="+encodeURIComponent(key));const out=document.getElementById("out");if(!r.ok){out.innerHTML="<p>کلید اشتباهه.</p>";return}const a=await r.json();out.innerHTML=a.length?a.map(x=>`<div class="answer"><b>چقدر دوستت داره:</b> ${x.love}<br><b>قرار:</b> ${x.date} ساعت ${x.time}<br><b>پیام:</b> ${x.message||"—"}</div>`).join(""):"<p>هنوز جوابی ثبت نشده ❤️</p>"}
+</script>
