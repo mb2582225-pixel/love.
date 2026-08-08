@@ -21,7 +21,7 @@ CREATE TABLE IF NOT EXISTS answers (
 `);
 
 app.use(express.json());
-app.use(express.static(path.join(__dirname, "public")));
+ app.use(express.static(__dirname));
 
 app.get("/api/invite", (req,res) => {
   const invite = crypto.randomBytes(18).toString("hex");
